@@ -1,0 +1,243 @@
+%==============================================================================
+%  Lab Report Template — Combined Lab: Supervised and Unsupervised Learning
+%  Course : Introduction to Machine Learning (with Python & scikit-learn)
+%  Follows: notebooks/02+03_superivised_unsupervised_learning.ipynb
+%           "Can chemistry identify a wine cultivar?"
+%
+%  Compile: pdflatex lab2-3-wine-report.tex   (run twice for references)
+%       or: latexmk -pdf lab2-3-wine-report.tex
+%
+%  HOW TO USE
+%  ----------
+%  1. Fill in the metadata in the "STUDENT INFORMATION" block below.
+%  2. Run the notebook, then replace every  % TODO  / \textit{TODO} with the
+%     numbers and plots you obtained.
+%  3. Put your figures in a  figures/  subfolder and use \includegraphics.
+%  4. Delete the guidance comments (lines starting with %) before submitting.
+%==============================================================================
+\documentclass[11pt,a4paper]{article}
+
+%------------------------------ packages --------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+%------------------------------ metadata --------------------------------------
+% ========================= STUDENT INFORMATION ===============================
+\newcommand{\Course}{Introduction to Machine Learning}
+\newcommand{\LabNo}{Labs 2--3}
+\newcommand{\LabTitle}{Supervised and Unsupervised Learning}
+\newcommand{\StudentName}{Your Name}          % TODO: your full name
+\newcommand{\StudentID}{Student ID}           % TODO: your student number
+\newcommand{\DueDate}{Enter date}                 % TODO: the due date
+\newcommand{\Instructor}{Zhang Li \& Jing Ming}
+\newcommand{\Institution}{Shandong Women's University}
+% =============================================================================
+
+%------------------------------ colours & code style --------------------------
+\definecolor{codebg}{RGB}{245,242,247}
+\definecolor{kw}{RGB}{125,15,98}      % keywords (burgundy)
+\definecolor{str}{RGB}{31,51,82}      % strings (navy)
+\definecolor{cmt}{RGB}{91,100,114}    % comments (muted)
+\definecolor{accent}{RGB}{138,28,48}  % headings accent
+
+\lstdefinestyle{py}{
+  language=Python,
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{kw}\bfseries,
+  stringstyle=\color{str},
+  commentstyle=\color{cmt}\itshape,
+  numberstyle=\tiny\color{cmt},
+  numbers=left,
+  numbersep=8pt,
+  frame=leftline,
+  framerule=1.2pt,
+  rulecolor=\color{accent},
+  showstringspaces=false,
+  breaklines=true,
+  tabsize=4,
+  xleftmargin=14pt,
+  aboveskip=10pt,
+  belowskip=6pt,
+}
+\lstset{style=py}
+
+%------------------------------ headers/footers -------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small \Course}
+\rhead{\small \LabNo\ — \LabTitle}
+\cfoot{\small \StudentName\ (\StudentID)}
+\rfoot{\small \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+%------------------------------ helpers ---------------------------------------
+% A grey placeholder box to stand in for a figure you have not added yet.
+\newcommand{\placeholder}[2][8cm]{%
+  \fbox{\parbox[c][5cm][c]{#1}{\centering\color{cmt}\itshape #2}}%
+}
+
+%==============================================================================
+\begin{document}
+
+%------------------------------ title block -----------------------------------
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+{\LARGE\bfseries \Course\par}
+\vspace{0.6cm}
+{\color{accent}\rule{\linewidth}{1.5pt}}\par
+\vspace{0.5cm}
+{\Huge\bfseries \LabNo: \LabTitle\par}
+\vspace{0.3cm}
+{\large Can chemistry identify a wine cultivar?\par}
+\vspace{0.4cm}
+{\color{accent}\rule{\linewidth}{1.5pt}}\par
+\vspace{2.3cm}
+
+\begin{tabular}{rl}
+  \textbf{Student:}    & \StudentName \\[4pt]
+  \textbf{Student ID:} & \StudentID \\[4pt]
+  \textbf{Instructor:} & \Instructor \\[4pt]
+  \textbf{Institution:}& \Institution \\[4pt]
+  \textbf{Date:}       & \DueDate \\
+\end{tabular}
+
+\vfill
+{\color{cmt}\small Based on \path{notebooks/02+03_superivised_unsupervised_learning.ipynb}.
+Replace all placeholder text before submission.}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+%==============================================================================
+\section{Objectives}
+\begin{itemize}[leftmargin=*]
+\item Evaluate cultivar predictions against a majority-class baseline.
+\item Select a cluster count using chemical measurements alone.
+\item Test whether group membership changes when alcohol is omitted.
+\end{itemize}
+
+\section{Background}
+Logistic regression uses labeled bottles to learn a cultivar classifier. Its held-out accuracy is the fraction of test bottles it labels correctly.
+K-means uses distances between standardized chemical profiles to form groups.
+The silhouette score measures group separation. The adjusted Rand index (ARI) measures agreement between two partitions while accounting for chance.
+
+\section{Dataset}
+Each row of the scikit-learn Wine dataset describes one bottle. Report the number of bottles, measurements, and cultivars. Give the observed ranges of two measurements and explain why scaling matters for distance calculations.
+
+\section{Methodology}
+The notebook reserves a stratified quarter of the bottles for testing with random seed 42. Record the training and test counts and explain why the scaler is fitted on the training bottles. For clustering, treat those training bottles as the archive and set the cultivar labels aside until the groups have been selected.
+
+\section{Experiments and Results}
+\subsection{Exercise 1 --- Predicting the cultivar of incoming bottles}
+\begin{table}[H]
+\centering
+\caption{Held-out cultivar predictions.}
+\begin{tabular}{lrr}
+\toprule
+Predictor & Test accuracy (\%) & Misclassified bottles \\
+\midrule
+Most frequent training cultivar & \textit{TODO} & \textit{TODO} \\
+Logistic regression & \textit{TODO} & \textit{TODO} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Logistic regression confusion matrix.} Enter bottle counts.
+\begin{table}[H]
+\centering
+\caption{Classifier confusion matrix in bottle counts.}
+\begin{tabular}{lrrr}
+\toprule
+& \multicolumn{3}{c}{Predicted cultivar}\\
+\cmidrule(lr){2-4}
+Actual cultivar & 0 & 1 & 2\\
+\midrule
+0 & \textit{TODO} & \textit{TODO} & \textit{TODO}\\
+1 & \textit{TODO} & \textit{TODO} & \textit{TODO}\\
+2 & \textit{TODO} & \textit{TODO} & \textit{TODO}\\
+\bottomrule
+\end{tabular}
+\end{table}
+\noindent\emph{Interpret one row. Use the off-diagonal counts to check the classifier's error total. By how many percentage points did accuracy change relative to the baseline? What question would training accuracy answer?}
+
+\subsection{Exercise 2 --- Discovering groups in the archive}
+\begin{table}[H]
+\centering
+\caption{Silhouette scores for candidate cluster counts.}
+\begin{tabular}{lrrrrr}
+\toprule
+Number of clusters $k$ & 2 & 3 & 4 & 5 & 6\\
+\midrule
+Mean silhouette score & \textit{TODO} & \textit{TODO} & \textit{TODO} & \textit{TODO} & \textit{TODO}\\
+\bottomrule
+\end{tabular}
+\end{table}
+\noindent\emph{Identify the selected $k$ and explain how you chose it before revealing the cultivar labels. Describe one cluster using two mean chemical measurements from its profile.}
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/wine-pca.png}
+  {\includegraphics[width=.72\linewidth]{figures/wine-pca.png}}
+  {\placeholder[10cm]{Save the PCA plot as \texttt{figures/wine-pca.png}.}}
+\caption{Archive bottles projected onto two principal components, colored by K-means group.}
+\label{fig:pca}
+\end{figure}
+\noindent\emph{Report the variance captured by the plot. What separation or overlap do you see, and what could the projection hide?}
+
+\subsection{Exercise 3 --- Comparison with known cultivars}
+\noindent\emph{Use counts from one row of the group-by-cultivar table to describe its composition. Report the adjusted Rand index (ARI) between clusters and cultivars and interpret it.}
+
+\subsection{Exercise 4 --- Does alcohol drive the grouping?}
+\begin{table}[H]
+\centering
+\caption{Effect of removing alcohol at fixed $k$.}
+\begin{tabular}{lr}
+\toprule
+Comparison at the same selected $k$ & Result\\
+\midrule
+Silhouette with all measurements & \textit{TODO}\\
+Silhouette after removing alcohol & \textit{TODO}\\
+ARI between the original and revised group assignments & \textit{TODO}\\
+\bottomrule
+\end{tabular}
+\end{table}
+\noindent\emph{How did separation change when you removed alcohol? How closely did the two assignments agree? Use both observations to assess the claim that alcohol alone drives the grouping.}
+
+\section{Discussion}
+Using the archive results, explain how well chemical similarity recovers cultivar identity. Cite the silhouette score and the cultivar agreement score. What does each measure tell the manager?
+
+\section{Conclusion}
+\textbf{Recommendation to the lab manager.}
+\noindent\emph{Write two sentences. Recommend a method for labeling incoming bottles and cite its test result. Recommend a method for organizing the archive and cite a clustering result. Include one dataset limitation that qualifies your advice.}
+\appendix
+\section{Source Code}
+Full notebook: \path{notebooks/02+03_superivised_unsupervised_learning.ipynb}.
+The excerpt below uses the training split and selected cluster count from the notebook.
+
+\begin{lstlisting}[caption={Comparing archive assignments after removing alcohol.}]
+# Change this list to investigate a second measurement after testing alcohol.
+omit = ["alcohol"]
+reduced = StandardScaler().fit_transform(X_train.drop(columns=omit))
+revised = KMeans(n_clusters=best_k, n_init=20, random_state=seed).fit_predict(reduced)
+print(f"Silhouette with all measurements: {scores[best_k]:.3f}")
+print(f"Silhouette after removing {omit}: {silhouette_score(reduced, revised):.3f}")
+print(f"Agreement between groupings: {adjusted_rand_score(groups, revised):.3f}")
+\end{lstlisting}
+\end{document}

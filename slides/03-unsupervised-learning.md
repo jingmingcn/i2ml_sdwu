@@ -553,6 +553,10 @@ Must choose `n_clusters` (default 8, no good reason).
 
 ---
 
+![bg contain](../images/03-k-means.jpeg)
+
+---
+
 ## Failure Cases of k-Means
 
 k-Means assumes clusters are **convex, equal-sized blobs** — it always splits **halfway** between centers.
@@ -589,6 +593,10 @@ Each point is represented by its **single** cluster center — a decomposition v
 - `kmeans.transform(X)` → distances to every center as new features
 
 Scales well; **`MiniBatchKMeans`** handles very large datasets.
+
+---
+
+![bg contain](../images/ch03-kmeans-two-moons.jpeg)
 
 ---
 
