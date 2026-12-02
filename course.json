@@ -67,7 +67,7 @@
       }
     },
     {
-      "id": 23,
+      "id": 3.5,
       "title": "Supervised Learning & Unsupervised Learning",
       "summary": "Supervised learning and unsupervised learning are two fundamental approaches in machine learning, each serving different purposes and applications. Supervised learning involves training a model on labeled data, where the input features are paired with the correct output labels. The goal is to learn a mapping from inputs to outputs, enabling the model to make predictions on new, unseen data. Common supervised learning tasks include classification (predicting discrete labels) and regression (predicting continuous values).",
       "visible": true,
