@@ -1,0 +1,63 @@
+% Replace the title, author, italic prompts, and table entries before submission.
+% Compile twice with pdflatex final-project-report.tex.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,booktabs,tabularx}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\prompt}[1]{\par\noindent\textit{#1}\par}
+\title{Your Project Title}
+\author{Your Name (Student ID)\\Introduction to Machine Learning\\Shandong Women's University}
+\date{\today}
+\begin{document}
+\maketitle
+\begin{abstract}
+Summarize your topic, dataset, main finding from unsupervised learning, and held-out prediction result. Write this paragraph after completing the analysis.
+\end{abstract}
+
+\section{Topic and research questions}
+\prompt{Why does this topic interest you? State one question about structure in the features and one prediction question. Define what you want to predict, for whom or for what, and when.}
+
+\section{Dataset exploration and preparation}
+\prompt{Cite the dataset. Describe the observations, sample size, features, units, target, and collection process if known. Explain your train/test split and give the sizes.}
+\prompt{Insert a figure and descriptive statistics from the training data. Describe the target distribution, missing values, duplicates, and a relationship relevant to your questions. Which findings influenced your preprocessing? Explain how you avoided leakage.}
+% Example figure: uncomment after adding your file.
+% \begin{figure}[htbp]
+% \centering\includegraphics[width=.75\linewidth]{exploration.pdf}
+% \caption{Describe the variables, units, and main observation.}
+% \end{figure}
+
+\section{Unsupervised learning}
+\prompt{Describe the training features used, how you excluded the target, and why you chose each method. Report preprocessing and settings. Add a plot or table that helps the reader interpret the outputs.}
+\begin{center}
+\begin{tabularx}{\linewidth}{lXX}
+\toprule
+Method & Evidence from the output & Interpretation\\
+\midrule
+Method 1 & --- & ---\\
+Method 2 & --- & ---\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\prompt{What patterns emerge? Compare the groups, dimensions, or other structure revealed by the two analyses.}
+
+\section{Supervised learning and evaluation}
+\prompt{Define the classification or regression task. Justify the baseline, candidate models, primary metric, and validation design. Describe how you fitted preprocessing and chose settings within the training data.}
+\begin{center}
+\begin{tabularx}{\linewidth}{lXX}
+\toprule
+Predictor & Settings evaluated & Validation score (name metric)\\
+\midrule
+Baseline & --- & ---\\
+Model 1 & --- & ---\\
+Model 2 & --- & ---\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\prompt{Identify your selected model and settings. Report its score on the reserved test set and interpret the value in context. Show an error analysis and describe a specific failure pattern.}
+
+\section{Discussion and conclusion}
+\prompt{Answer both research questions with evidence. Does a pattern from the unsupervised analysis help explain a prediction result? Discuss a limitation and propose a follow-up investigation.}
+
+\section{Data sources and reproducibility}
+\prompt{List dataset and method references. Give data access instructions, code file names, package versions, seeds, and the command or cell order that reproduces your tables and figures.}
+\end{document}

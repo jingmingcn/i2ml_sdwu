@@ -14,6 +14,23 @@
     "lab_word": "Lab Report (Word)",
     "lab_latex": "Lab Report (LaTeX)"
   },
+  "coursework": [
+    {
+      "title": "Assignment 1 · Supervised Learning",
+      "summary": "Explain how KNN classifies a new point using an example with k = 3.",
+      "template": "assignment-1-template"
+    },
+    {
+      "title": "Assignment 2 · Unsupervised Learning",
+      "summary": "Explain how K-means forms clusters using an example with k = 2.",
+      "template": "assignment-2-template"
+    },
+    {
+      "title": "Final Project Report",
+      "summary": "Explore a dataset, discover patterns and evaluate a prediction model.",
+      "template": "final-project-report-template"
+    }
+  ],
   "chapters": [
     {
       "id": 0,

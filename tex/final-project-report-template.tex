@@ -1,0 +1,120 @@
+% Compile with latexmk -xelatex final-project-report-template.tex.
+% Edit the fields below. Replace each entire \prompt{...} with your own prose.
+% Update the tables, figure and references before submission.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=24pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{xeCJK,graphicx,booktabs,tabularx,xcolor,fancyhdr,titlesec,lastpage}
+\setCJKmainfont{FandolSong-Regular.otf}[Script=Default]
+\setCJKsansfont{FandolHei-Regular.otf}[Script=Default]
+\setCJKmonofont{FandolFang-Regular.otf}[Script=Default]
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\projecttitle}{Your Project Title}
+\newcommand{\studentname}{Your Name}
+\newcommand{\studentid}{Student ID}
+\newcommand{\submissiondate}{\today}
+\newcommand{\university}{Shandong Women's University}
+\newcommand{\coursename}{Machine Learning}
+\newcommand{\courseno}{110714124}
+
+\definecolor{navy}{HTML}{193454}
+\definecolor{teal}{HTML}{08766E}
+\definecolor{guide}{HTML}{485768}
+\definecolor{mist}{HTML}{EDF5F5}
+\hypersetup{pdftitle={\projecttitle},pdfauthor={\studentname}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\color{navy}\university}
+\fancyhead[R]{\sffamily\small\color{navy}\coursename\quad
+  \textcolor{teal}{\bfseries\courseno}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal}\rule{24mm}{1.4pt}%
+  \color{navy}\leaders\hrule height .5pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{navy}%
+  \leaders\hrule height .5pt\hfill\color{teal}\rule{24mm}{1.4pt}}}
+\fancyfoot[L]{\small\sffamily\color{navy}Final Project Report}
+\fancyfoot[R]{\small\sffamily\color{navy}Page \textbf{\thepage} of \pageref{LastPage}}
+\titleformat{\section}{\large\sffamily\bfseries\color{navy}}
+  {\textcolor{teal}{\thesection}}{.7em}{}
+\titlespacing*{\section}{0pt}{1em}{.4em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.4em}
+\renewcommand{\arraystretch}{1.2}
+\newcommand{\prompt}[1]{\par{\color{guide}\itshape #1\par}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+{\sffamily\color{teal}\small\bfseries FINAL PROJECT REPORT\par}
+{\sffamily\color{navy}\LARGE\bfseries \projecttitle\par}
+{\sffamily\color{navy}School of Data and Computer Science, \university\par}
+{\sffamily \studentname\quad\textcolor{teal}{/}\quad\studentid\hfill\submissiondate\par}
+
+\section*{Abstract}
+\prompt{In one paragraph, introduce the dataset and the two questions. Give the strongest pattern you found and the selected model's test score. Explain what these results mean for your topic.}
+
+\section{Topic and research questions}
+\prompt{Why does this topic interest you? Who could use the results?}
+\prompt{Structure: What pattern do you expect to find in the features alone?}
+\prompt{Prediction: What outcome will you predict, for which observations, and at what point in time?}
+
+\section{Dataset exploration and preparation}
+\prompt{Cite the dataset~\cite{dataset}. Describe how it was collected, what one row represents, the sample size, key features, units and target. Explain why your split matches the intended use. Give the training and test counts.}
+\prompt{Using only training data, summarize the target distribution, missing values and duplicates. Report descriptive statistics and illustrate a relationship relevant to your questions.}
+
+\begin{figure}[htbp]
+  \centering
+  % Replace the colorbox below with the following line and your figure file.
+  % \includegraphics[width=.8\linewidth]{exploration.pdf}
+  \colorbox{mist}{\parbox[c][28mm][c]{.94\linewidth}{\centering
+    \sffamily\color{teal}Insert a plot of the training data here}}
+  \caption{Name the variables and units. State the main pattern in the plot.}
+  \label{fig:exploration}
+\end{figure}
+
+\prompt{How did Figure~\ref{fig:exploration} and the summary statistics guide cleaning, encoding, scaling or feature selection? Which variables could reveal the outcome or be unavailable at prediction time?}
+
+% Remove this page break if your completed report flows better without it.
+\clearpage
+\section{Unsupervised learning}
+\prompt{Choose at least two methods. Justify each choice and describe its settings, preprocessing and training features. Explain how you excluded the target and any features that reveal it.}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{lYY}
+\toprule
+\textbf{Method} & \textbf{Evidence} & \textbf{Interpretation}\\
+\midrule
+Method 1 & --- & --- \\
+Method 2 & --- & --- \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\prompt{Compare the patterns. For example, use component loadings and explained variance to interpret PCA, or group sizes and typical observations to describe clusters.}
+
+\section{Supervised learning and evaluation}
+\prompt{Define the classification or regression task. Justify the baseline, two candidate models and primary metric. Explain which direction indicates a better score.}
+\prompt{Describe the validation split or folds shared by all predictors. How did you fit preprocessing, including any unsupervised transformations, within each training fold?}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{lYY}
+\toprule
+\textbf{Predictor} & \textbf{Settings evaluated} & \textbf{Validation score (metric)}\\
+\midrule
+Baseline & --- & --- \\
+Model 1 & --- & --- \\
+Model 2 & --- & --- \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\prompt{Use validation results to justify the selected model and settings. Report its score on the reserved test set. Use a confusion matrix or residual plot to identify and explain a specific error pattern.}
+
+\section{Discussion and conclusion}
+\prompt{Answer each question with a concrete result. Does the structure you discovered help explain where the predictor succeeded or failed? Describe one limitation and a follow-up investigation.}
+
+\section{Data sources and reproducibility}
+\prompt{Give data access instructions, file names, package versions and random seeds. Specify the command or notebook cell order that reproduces the figures and tables.}
+
+\begin{thebibliography}{9}
+\bibitem{dataset} Author or organization. \emph{Dataset title}. Version, year.
+  \url{https://example.org/dataset}
+% Add references for methods and other sources. Cite them with \cite{key}.
+\end{thebibliography}
+\end{document}

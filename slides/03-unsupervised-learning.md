@@ -808,6 +808,69 @@ All three scale to real data and are easy to understand.
 
 ---
 
+<!--_footer: "" -->
+
+### Question 1: k-Means
+
+Which clustering method requires you to pre-define the number of clusters (`k`) and works best with convex, blob-like shapes?
+
+ A) DBSCAN.   B) Agglomerative Clustering.  C) **k-Means**  D) Hierarchical Density Clustering
+
+
+### Question 2: Agglomerative Clustering
+
+Which method builds a full hierarchy of clusters that can be visualized using a **dendrogram**?
+
+ A) k-Means  B) **Agglomerative Clustering**   C) DBSCAN  D) Vector Quantization
+
+### Question 3: DBSCAN
+
+You have spatial data with **arbitrary shapes** and many **outliers/noise** points, and you do not know how many clusters exist. Which algorithm should you choose?
+
+ A) k-Means  B) Agglomerative Clustering  C) **DBSCAN**  D) All of the above
+
+
+---
+
+## Question 1: k-Means
+
+Which clustering method requires you to pre-define the number of clusters (`k`) and works best with convex, blob-like shapes?
+
+- A) DBSCAN
+- B) Agglomerative Clustering
+- C) **k-Means**
+- D) Hierarchical Density Clustering
+
+> **Answer:** **C) k-Means** — It partitions data into `k` convex blobs and finds cluster centers.
+
+---
+
+## Question 2: Agglomerative Clustering
+
+Which method builds a full hierarchy of clusters that can be visualized using a **dendrogram**?
+
+- A) k-Means
+- B) **Agglomerative Clustering**
+- C) DBSCAN
+- D) Vector Quantization
+
+> **Answer:** **B) Agglomerative Clustering** — It merges clusters bottom-up into a tree structure (dendrogram).
+
+---
+
+## Question 3: DBSCAN
+
+You have spatial data with **arbitrary shapes** and many **outliers/noise** points, and you do not know how many clusters exist. Which algorithm should you choose?
+
+- A) k-Means
+- B) Agglomerative Clustering
+- C) **DBSCAN**
+- D) All of the above
+
+> **Answer:** **C) DBSCAN** — Uses `eps` instead of `k`, handles arbitrary shapes, and isolates noise.
+
+---
+
 ## 3.6 · Chapter Summary
 
 - Unsupervised learning finds structure with **no labels** — and is **hard to evaluate**

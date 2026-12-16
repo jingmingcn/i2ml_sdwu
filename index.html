@@ -153,6 +153,19 @@
   .legend .pill { pointer-events: none; }
 
   .chapters { display: grid; gap: 18px; }
+  #coursework { margin-bottom: 28px; }
+  .coursework-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+  }
+  .coursework-row:last-child { padding-bottom: 0; }
+  .coursework-row .details { flex: 1 1 400px; }
+  .coursework-row h3 { margin: 0; font-size: 16px; color: var(--primary); }
+  .coursework-row .summary { margin: 3px 0 0; }
   .card {
     display: flex; gap: 18px; align-items: flex-start;
     background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(247,243,239,0.96));
@@ -294,6 +307,12 @@
   <main>
     <p class="lead" id="c-desc"></p>
 
+    <section class="card" id="coursework" aria-labelledby="coursework-title">
+      <div class="body" id="coursework-list">
+        <h2 id="coursework-title">Assignments and Final Report</h2>
+      </div>
+    </section>
+
     <div class="legend">
       <span class="pill assignment">📋 Assignment</span>
       <span class="pill slides">📊 Slides</span>
@@ -352,6 +371,26 @@ function render(cfg) {
   const labels = cfg.labels || {
     slides: "Slides (PDF)", exercise: "Exercises (PDF)", notebook: "Notebook (.ipynb)"
   };
+
+  const coursework = document.getElementById("coursework-list");
+  for (const item of cfg.coursework || []) {
+    const row = el("div", "coursework-row");
+    const details = el("div", "details");
+    details.append(el("h3", null, item.title), el("p", "summary", item.summary));
+    const links = el("div", "resources");
+    const pdf = el("a", "pill assignment", ICONS.assignment + "View PDF");
+    pdf.href = "pdf/" + item.template + ".pdf";
+    pdf.target = "_blank";
+    pdf.rel = "noopener";
+    pdf.setAttribute("aria-label", "View PDF for " + item.title);
+    const tex = el("a", "pill lab_latex", ICONS.lab_latex + "LaTeX");
+    tex.href = "tex/" + item.template + ".tex";
+    tex.setAttribute("download", "");
+    tex.setAttribute("aria-label", "Download LaTeX for " + item.title);
+    links.append(pdf, tex);
+    row.append(details, links);
+    coursework.appendChild(row);
+  }
 
   const wrap = document.getElementById("chapters");
   (cfg.chapters || [])

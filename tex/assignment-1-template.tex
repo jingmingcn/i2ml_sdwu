@@ -1,0 +1,63 @@
+% Compile with latexmk -xelatex assignment-1-template.tex.
+% Fill in your name and ID below. Replace the ruled lines at the end with your answer.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=24pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{xeCJK,xcolor,fancyhdr,titlesec,lastpage}
+\setCJKmainfont{FandolSong-Regular.otf}[Script=Default]
+\setCJKsansfont{FandolHei-Regular.otf}[Script=Default]
+\setCJKmonofont{FandolFang-Regular.otf}[Script=Default]
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\projecttitle}{Supervised Learning}
+\newcommand{\studentname}{Your Name}
+\newcommand{\studentid}{Student ID}
+\newcommand{\submissiondate}{\today}
+\newcommand{\university}{Shandong Women's University}
+\newcommand{\coursename}{Machine Learning}
+\newcommand{\courseno}{110714124}
+
+\definecolor{navy}{HTML}{193454}
+\definecolor{teal}{HTML}{08766E}
+\definecolor{guide}{HTML}{485768}
+\definecolor{mist}{HTML}{EDF5F5}
+\hypersetup{pdftitle={\projecttitle},pdfauthor={\studentname}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\color{navy}\university}
+\fancyhead[R]{\sffamily\small\color{navy}\coursename\quad
+  \textcolor{teal}{\bfseries\courseno}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal}\rule{24mm}{1.4pt}%
+  \color{navy}\leaders\hrule height .5pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{navy}%
+  \leaders\hrule height .5pt\hfill\color{teal}\rule{24mm}{1.4pt}}}
+\fancyfoot[L]{\small\sffamily\color{navy}Assignment 1}
+\fancyfoot[R]{\small\sffamily\color{navy}Page \textbf{\thepage} of \pageref{LastPage}}
+\titleformat{\section}{\large\sffamily\bfseries\color{navy}}
+  {\textcolor{teal}{\thesection}}{.7em}{}
+\titlespacing*{\section}{0pt}{1em}{.4em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.4em}
+\renewcommand{\arraystretch}{1.2}
+
+\begin{document}
+{\sffamily\color{teal}\small\bfseries ASSIGNMENT 1\par}
+{\sffamily\color{navy}\LARGE\bfseries \projecttitle\par}
+{\sffamily\color{navy}School of Data and Computer Science, \university\par}
+{\sffamily \studentname\quad\textcolor{teal}{/}\quad\studentid\hfill\submissiondate\par}
+
+\bigskip
+\section*{K-nearest neighbors (KNN)}
+\begingroup
+\setlength{\fboxsep}{10pt}
+\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{
+  {\large\sffamily\color{navy}How does KNN predict the class of a new data point?\par}
+  Use a simple example with $k=3$ to explain how the algorithm finds the nearest training points and uses their labels to make a prediction.}}
+\endgroup
+
+\medskip
+\textcolor{guide}{Write one short paragraph in your own words. Keep your answer under one page. No code is required.}
+
+\section*{Your answer}
+% Replace the following line with your paragraph.
+\newcount\rownum\loop\vspace{5mm}\textcolor{guide!40}{\rule{\linewidth}{.3pt}}\par\advance\rownum by 1\ifnum\rownum<12\repeat
+\end{document}

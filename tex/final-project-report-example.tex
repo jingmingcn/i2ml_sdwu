@@ -1,0 +1,138 @@
+% Compile with pdflatex final-project-report-example.tex (twice).
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs,listings}
+\usepackage[hidelinks]{hyperref}
+\lstset{language=Python,basicstyle=\small\ttfamily,breaklines=true,
+        columns=fullflexible,keepspaces=true,showstringspaces=false}
+\title{Can wine chemistry identify a grape cultivar?}
+\author{Worked final project example\\Introduction to Machine Learning}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We studied chemical measurements from 178 wines to ask whether cultivars form recognizable groups and whether a model can identify a cultivar for a new sample. Without cultivar labels, three clusters recovered much of the cultivar structure. A logistic regression trained on all 13 measurements correctly classified 35 of 36 held-out wines. The one error illustrates a difference between assigning a wine to its nearest chemical cluster and predicting its label.
+\end{abstract}
+
+\section{Topic and research questions}
+If a laboratory has a wine's chemical measurements, can it infer which of three cultivars produced it? We first asked which chemical measurements vary together and whether the wines form groups when cultivar labels are hidden. We then asked how accurately a classifier could identify the cultivar of another wine drawn from the same population.
+
+\section{Dataset exploration and preparation}
+The UCI Wine dataset contains analyses of wines grown in one region of Italy from three cultivars. Each row describes one wine using 13 measurements, including alcohol, malic acid, magnesium, and proline. We used the original numerical scales distributed with scikit-learn and retained its cultivar codes 0, 1, and 2. These codes are categories.
+
+A stratified random split reserved 36 wines for testing and 142 for development. All 142 training feature vectors were distinct and contained no missing values. Figure~\ref{fig:counts} shows why overall accuracy alone could obscure performance on cultivar 2. Alcohol ranged from 11.03 to 14.83, while proline ranged from 278 to 1515. Since raw proline differences could dominate Euclidean distances, we centered each feature and divided by its training standard deviation. For supervised validation we estimated these parameters again within each training fold.
+\begin{figure}[ht]
+\centering
+\begin{tabular}{cl}
+Cultivar & Training wines (count)\\
+0 & \rule{47mm}{1.4ex}\ 47\\
+1 & \rule{57mm}{1.4ex}\ 57\\
+2 & \rule{38mm}{1.4ex}\ 38
+\end{tabular}
+\caption{Training observations per cultivar. Each millimeter of bar length represents one wine.}\label{fig:counts}
+\end{figure}
+
+\section{Unsupervised learning}
+We fitted principal component analysis (PCA) to the standardized training measurements. The first component explained 35.8\% of variance and the second 19.3\%. Flavanoids, total phenols, and the OD280/OD315 measurement had the largest absolute weights on the first axis (0.430, 0.394, and 0.383), all with the same sign. Wines toward one end of this axis therefore tended to have higher values on these measurements. The first two components together retained only 55.1\% of the variation, so we used all 13 standardized features for clustering.
+
+We fitted K-means with 20 initializations per candidate and chose the highest mean silhouette score using features alone. Scores for 2, 3, 4, and 5 clusters were 0.267, 0.287, 0.268, and 0.217. Three groups had a modest advantage. We then revealed the training labels to interpret the groups.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+ & \multicolumn{3}{c}{Observed cultivar}\\
+Cluster & 0 & 1 & 2\\
+\midrule
+0 & 47 & 2 & 0\\
+1 & 0 & 3 & 38\\
+2 & 0 & 52 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+All wines from cultivars 0 and 2 fell into their respective dominant groups. Cultivar 1 spanned all three groups. PCA described a shared chemical gradient, while clustering showed that distances across the full profile largely tracked cultivar.
+
+\section{Supervised learning and evaluation}
+We compared a majority-class baseline, logistic regression (linear decision boundaries), and nearest neighbors (local similarity). We used identical shuffled, stratified five-fold splits and selected the highest mean macro-F1, which gives each cultivar equal weight. Neither estimator used the cluster assignments.
+\begin{center}
+\begin{tabular}{llr}
+\toprule
+Predictor & Setting & Validation macro-F1\\
+\midrule
+Majority class & Most frequent & 0.191\\
+Logistic regression & $C=0.1$ & 0.972\\
+Logistic regression & $C=1$ & 0.980\\
+Nearest neighbors & $k=3$ & 0.939\\
+Nearest neighbors & $k=7$ & 0.958\\
+\bottomrule
+\end{tabular}
+\end{center}
+After refitting logistic regression with $C=1$ on all training wines, test accuracy was 35/36 (97.2\%) and macro-F1 was 0.971. The confusion matrix gives counts, with true cultivars in rows.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+ & \multicolumn{3}{c}{Predicted cultivar}\\
+True cultivar & 0 & 1 & 2\\
+\midrule
+0 & 12 & 0 & 0\\
+1 & 0 & 14 & 0\\
+2 & 0 & 1 & 9\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Discussion and conclusion}
+Chemistry distinguished most wines even with the labels hidden. The single classification error was a cultivar-2 wine predicted as cultivar 1. Its nearest training centroid was cluster 1, which contained 38 cultivar-2 wines and three cultivar-1 wines. The mixture is consistent with some shared chemistry, but a majority vote within that cluster would have classified this wine correctly. A centroid assignment and a learned linear boundary can disagree on an individual wine.
+
+The test set contained only ten cultivar-2 wines, so one error changed recall for this cultivar by ten percentage points. The random split also tests wines from the same source. A stronger follow-up would freeze the classifier and evaluate independently collected wines of the same cultivars from another harvest.
+
+\section{Data sources and reproducibility}
+Data source: \href{https://doi.org/10.24432/C5PC7J}{UCI Machine Learning Repository, Wine}. The listing uses the copy packaged with scikit-learn. Run it top to bottom with Python 3.12, NumPy 2.2.5 and scikit-learn 1.8.0 to reproduce the counts, model scores, and cluster assignment for the error.
+
+\begin{lstlisting}
+import numpy as np
+from sklearn.datasets import load_wine
+from sklearn.model_selection import (train_test_split, StratifiedKFold,
+                                     cross_val_score)
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+from sklearn.decomposition import PCA
+from sklearn.cluster import KMeans
+from sklearn.dummy import DummyClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import silhouette_score, confusion_matrix, f1_score
+
+d = load_wine()
+X, T, y, t = train_test_split(d.data, d.target, stratify=d.target,
+                              test_size=.2, random_state=42)
+print(np.bincount(y), np.isnan(X).sum(), len(np.unique(X, axis=0)))
+print(X[:, [0, 12]].min(0), X[:, [0, 12]].max(0))
+Z = StandardScaler().fit_transform(X)
+pca = PCA().fit(Z)
+print(pca.explained_variance_ratio_[:2])
+print([(d.feature_names[i], pca.components_[0, i])
+       for i in np.argsort(abs(pca.components_[0]))[-3:]])
+for k in (2, 3, 4, 5):
+    g = KMeans(k, n_init=20, random_state=42).fit_predict(Z)
+    print(k, silhouette_score(Z, g))
+    if k == 3:
+        print(np.bincount(3*g+y, minlength=9).reshape(3, 3))
+cv = StratifiedKFold(5, shuffle=True, random_state=42)
+models = [DummyClassifier(strategy="most_frequent"),
+          LogisticRegression(C=.1), LogisticRegression(C=1),
+          KNeighborsClassifier(3), KNeighborsClassifier(7)]
+scores = []
+for model in models:
+    pipe = make_pipeline(StandardScaler(), model)
+    scores.append(cross_val_score(pipe, X, y, cv=cv,
+                                  scoring="f1_macro").mean())
+print(scores)
+winner = make_pipeline(StandardScaler(), models[np.argmax(scores)])
+pred = winner.fit(X, y).predict(T)
+print(confusion_matrix(t, pred), f1_score(t, pred, average="macro"))
+scale = StandardScaler().fit(X)
+km = KMeans(3, n_init=20, random_state=42).fit(Z)
+print(km.predict(scale.transform(T[t != pred])))
+print(np.__version__)
+\end{lstlisting}
+\end{document}
