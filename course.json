@@ -2,12 +2,12 @@
   "course": {
     "title": "Introduction to Machine Learning",
     "subtitle": "with Python & scikit-learn",
-    "description": "A practice-focused course based on Introduction to Machine Learning with Python by Andreas C. Müller & Sarah Guido. Each chapter has lecture slides, a multiple-choice exercise set, and a hands-on coding notebook.",
+    "description": "Follow the lectures, try the exercises and run the Python notebooks.",
     "reference": "Introduction to Machine Learning with Python (Müller & Guido, O'Reilly)",
     "instructors": ["Zhang Li (张丽)", "Jing Ming (井明)"]
   },
   "labels": {
-    "assignment": "Assignment",
+    "assignment": "Lab instructions",
     "slides": "Slides (PDF)",
     "exercise": "Exercises (PDF)",
     "notebook": "Notebook (.ipynb)",
@@ -16,12 +16,12 @@
   },
   "coursework": [
     {
-      "title": "Assignment 1 · Supervised Learning",
+      "title": "Assignment 1. Supervised learning",
       "summary": "Explain how KNN classifies a new point using an example with k = 3.",
       "template": "assignment-1-template"
     },
     {
-      "title": "Assignment 2 · Unsupervised Learning",
+      "title": "Assignment 2. Unsupervised learning",
       "summary": "Explain how K-means forms clusters using an example with k = 2.",
       "template": "assignment-2-template"
     },
@@ -86,7 +86,7 @@
     {
       "id": 3.5,
       "title": "Supervised Learning & Unsupervised Learning",
-      "summary": "Supervised learning and unsupervised learning are two fundamental approaches in machine learning, each serving different purposes and applications. Supervised learning involves training a model on labeled data, where the input features are paired with the correct output labels. The goal is to learn a mapping from inputs to outputs, enabling the model to make predictions on new, unseen data. Common supervised learning tasks include classification (predicting discrete labels) and regression (predicting continuous values).",
+      "summary": "Compare classification and clustering on the same wine dataset.",
       "visible": true,
       "resources": {
         "slides":   { "file": "pdf/03-unsupervised-learning.pdf", "visible": false },
