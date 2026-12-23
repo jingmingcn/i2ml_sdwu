@@ -2,3 +2,4 @@
 *.pdf
 *.pptx
 *.html
+!04-data-representation.html

@@ -9,6 +9,7 @@
   "labels": {
     "assignment": "Lab instructions",
     "slides": "Slides (PDF)",
+    "slides_html": "Slides (HTML)",
     "exercise": "Exercises (PDF)",
     "notebook": "Notebook (.ipynb)",
     "lab_word": "Lab Report (Word)",
@@ -99,8 +100,9 @@
       "id": 4,
       "title": "Representing Data & Engineering Features",
       "summary": "Categorical encoding, transformations, and feature selection.",
-      "visible": false,
+      "visible": true,
       "resources": {
+        "slides_html": { "file": "slides/04-data-representation.html", "visible": true },
         "slides":   { "file": "pdf/04-data-representation.pdf", "visible": true },
         "exercise": { "file": "pdf/04-data-representation-exercise.pdf", "visible": true },
         "notebook": { "file": "notebooks/04-data-representation-code.ipynb", "visible": true }
