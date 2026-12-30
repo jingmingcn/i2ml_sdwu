@@ -1,19 +1,9 @@
-% Compile with latexmk -xelatex final-project-report-template.tex.
+% Compile with latexmk -pdf final-project-report-template.tex.
 % Edit the fields below. Replace each entire \prompt{...} with your own prose.
 % Update the tables, figure and references before submission.
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=25mm,headheight=24pt,headsep=8mm,footskip=13mm]{geometry}
-\usepackage{xeCJK,graphicx,booktabs,tabularx,xcolor,fancyhdr,titlesec,lastpage}
-\IfFontExistsTF{FandolSong-Regular.otf}{%
-  \setCJKmainfont{FandolSong-Regular.otf}[Script=Default]
-  \setCJKsansfont{FandolHei-Regular.otf}[Script=Default]
-  \setCJKmonofont{FandolFang-Regular.otf}[Script=Default]
-}{%
-  % macOS fallback for TeX installations without the Fandol fonts.
-  \setCJKmainfont{Hiragino Sans GB}
-  \setCJKsansfont{Hiragino Sans GB}
-  \setCJKmonofont{Hiragino Sans GB}
-}
+\usepackage{graphicx,booktabs,tabularx,xcolor,fancyhdr,titlesec,lastpage}
 \usepackage[hidelinks]{hyperref}
 
 \newcommand{\projecttitle}{Your Project Title}
