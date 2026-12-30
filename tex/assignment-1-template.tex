@@ -3,9 +3,16 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=25mm,headheight=24pt,headsep=8mm,footskip=13mm]{geometry}
 \usepackage{xeCJK,xcolor,fancyhdr,titlesec,lastpage}
-\setCJKmainfont{FandolSong-Regular.otf}[Script=Default]
-\setCJKsansfont{FandolHei-Regular.otf}[Script=Default]
-\setCJKmonofont{FandolFang-Regular.otf}[Script=Default]
+\IfFontExistsTF{FandolSong-Regular.otf}{%
+  \setCJKmainfont{FandolSong-Regular.otf}[Script=Default]
+  \setCJKsansfont{FandolHei-Regular.otf}[Script=Default]
+  \setCJKmonofont{FandolFang-Regular.otf}[Script=Default]
+}{%
+  % macOS fallback for TeX installations without the Fandol fonts.
+  \setCJKmainfont{Hiragino Sans GB}
+  \setCJKsansfont{Hiragino Sans GB}
+  \setCJKmonofont{Hiragino Sans GB}
+}
 \usepackage[hidelinks]{hyperref}
 
 \newcommand{\projecttitle}{Supervised Learning}
